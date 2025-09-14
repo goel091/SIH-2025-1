@@ -1,0 +1,126 @@
+ 
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;  
+  }
+  
+  #bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill; /* <-- This stretches but shows full video */
+      z-index: -1;
+    }
+    
+    
+  
+  body {
+  font-family: Arial, Helvetica, sans-serif; 
+  background-size: cover;
+  background-position: center;
+  box-sizing: border-box;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  }
+  
+  .card {
+  background: rgba(0, 0, 0, 0.5);
+  border: 2px solid rgba(255, 255, 255, .2);
+  color: #0741ac;
+  border-radius: 10px;
+  padding: 50px 40px;
+  width: 420px;
+  }
+  h1 {
+  font-size: 36px;
+  color: #1a50a0;
+  text-align: center;
+  margin-bottom: 5px;
+  }
+  
+  .card .box {
+  width: 100%;
+  height: 50px;
+  position: relative;
+  margin: 30px 0;
+  
+  }
+  .box input {
+  background: transparent;
+  color: #fff;
+  
+  border: none;
+  outline: none;
+  width: 100%;
+  height: 100%;
+  border: 2px solid rgba(255, 255, 255, .2);
+  border-radius: 40px;
+  font-size: 16px;
+  
+  padding: 20px 45px 20px 20px;
+  
+  }
+  .box input::placeholder{
+  color: #fff;
+  font-size: 20px;
+  }
+  .box i {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  }
+  .remember-forgot{
+  display: flex;
+  justify-content: space-between;
+  font-size: 14.5px;
+  margin: -15px 0 15px;
+  }
+  .remember-forgot label input{
+  accent-color: #fff;
+  margin-right: 3px;
+  }
+  .remember-forgot a {
+  color: #fff;
+  
+  text-decoration: none;
+  }
+  .remember-forgot a:hover{
+  text-decoration: underline;
+  }
+  .btn {
+  width: 100%;
+  height: 45px;
+  background: #fff ;
+  border: none;
+  outline: none;
+  border-radius: 40px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, .1);
+  cursor: pointer;
+  font-size: 16px;
+  color: rgb(10, 10, 10);
+  font-weight: 600;
+  
+  }
+  button:hover{
+  background-color: #0741ac;
+  }
+  .register-link{
+  font-size: 14.5px;
+  text-align: center;
+  margin: 20px 0  15px;
+  }
+  .register-link p a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  }
+  .register-link p a:hover{
+  text-decoration: underline;
+  }

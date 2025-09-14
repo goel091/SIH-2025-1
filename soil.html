@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="../css/soil.css">
+</head>
+<body>
+  <div class="dashboard">
+    <h1>Dashboard</h1>
+
+    <div class="card alerts">
+      <h2>Alerts</h2>
+      <p style="color: white;">Sensor A threshold exceeded!</p>
+      <p style="color: white;">New data received from Sensor B</p>
+    </div>
+
+    <div class="card map">
+      <h2>Map Panel</h2>
+      <p style="color: white;">Delhi Sensor: (28.6139, 77.209)</p>
+      <p style="color: white;">Mumbai Sensor: (19.076, 72.8777)</p>
+    </div>
+
+    <div class="card chart">
+      <h2>Trend Chart</h2>
+      <canvas class="trend-chart" id="trendChart" ></canvas>
+    </div>
+  </div>
+
+  <video autoplay muted loop playsinline id="bg-video">
+        <source src="../assets/bg3.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+
+  <!-- Chart.js for graph -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const ctx = document.getElementById('trendChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['2025-09-01', '2025-09-02', '2025-09-03'],
+        datasets: [{
+          label: 'Sensor Value',
+          data: [21, 27, 22],
+          borderColor: 'green',
+          fill: false,
+          tension: 0.3,
+          pointBackgroundColor: 'white',
+          pointBorderColor: 'green',
+          pointRadius: 5
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false }},
+        scales: { y: { beginAtZero: true }}
+      }
+    });
+  </script>
+</body>
+</html>

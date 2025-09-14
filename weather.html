@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weather App</title>
+  <link rel="stylesheet" href="../css/weather.css">
+</head>
+<body>
+  <div class="left">
+    <h1>The Only Weather Forecast You Need</h1>
+    <div class="search-box">
+      <input type="text" id="city" placeholder="Enter location">
+      <button onclick="getWeather()">Search</button>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="card" id="today">
+      <h2>Today</h2>
+      <p class="temp" id="temp">--°</p>
+      <p class="desc" id="desc">---</p>
+      <p class="date" id="date"></p>
+    </div>
+
+    <div class="daily" id="daily">
+      <!-- Daily forecast boxes will go here -->
+    </div>
+  </div>
+
+  <script>
+    const API_KEY = "59cb7deaf4ddbad26ec1fc86fedc0fc0"; // your key
+  
+    function formatDate(dt) {
+      return new Date(dt * 1000).toLocaleDateString("en-US", {
+        weekday: "short",
+        month: "short",
+        day: "numeric",
+      });
+    }
+  
+    async function getWeather() {
+      const city = document.getElementById("city").value || "Chennai";
+  
+   
+
+      try {
+        // Current weather
+        const res = await fetch(
+          `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric`
+        );
+        const data = await res.json();
+  
+        if (data.cod !== 200) {
+          alert("Error: " + data.message);
+          return;
+        }
+  
+        document.getElementById("temp").innerText = Math.round(data.main.temp) + "°";
+        document.getElementById("desc").innerText = data.weather[0].description;
+        document.getElementById("date").innerText = new Date().toLocaleDateString("en-US", {
+          weekday: "long",
+          month: "long",
+          day: "numeric",
+        });
+           // Change background image on right section based on weather
+const rightSection = document.querySelector(".right");
+const weatherMain = data.weather[0].main.toLowerCase();
+
+if (weatherMain.includes("clear")) {
+  rightSection.style.backgroundImage = "url('https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?auto=format&fit=crop&w=1200&q=80')";
+} else if (weatherMain.includes("cloud")) {
+  rightSection.style.backgroundImage = "url('https://images.unsplash.com/photo-1501630834273-4b5604d2ee31?auto=format&fit=crop&w=1200&q=80')";
+} else if (weatherMain.includes("rain")) {
+  rightSection.style.backgroundImage = "url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80')";
+} else if (weatherMain.includes("snow")) {
+  rightSection.style.backgroundImage = "url('https://images.unsplash.com/photo-1608889178102-b8f82af0da94?auto=format&fit=crop&w=1200&q=80')";
+} else {
+  // default fallback
+  rightSection.style.backgroundImage = "url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80')";
+}
+  
+        // 5-day forecast
+        const forecastRes = await fetch(
+          `https://api.openweathermap.org/data/2.5/forecast?q=${city}&appid=${API_KEY}&units=metric`
+        );
+        const forecastData = await forecastRes.json();
+  
+        const dailyContainer = document.getElementById("daily");
+        dailyContainer.innerHTML = "";
+  
+        if (forecastData.cod !== "200") {
+          alert("Forecast Error: " + forecastData.message);
+          return;
+        }
+  
+        // Pick one forecast per day (at 12:00:00)
+        const daily = forecastData.list.filter(item => item.dt_txt.includes("12:00:00"));
+        daily.slice(0, 3).forEach(day => {
+          const div = document.createElement("div");
+          div.className = "day";
+          div.innerHTML = `
+            <p class="temp">${Math.round(day.main.temp)}°</p>
+            <p class="desc">${day.weather[0].main}</p>
+            <p class="small">${formatDate(day.dt)}</p>
+          `;
+          dailyContainer.appendChild(div);
+        });
+      } catch (err) {
+        console.error(err);
+        alert("Something went wrong. Check console for details.");
+      }
+    }
+    window.onload = () => {
+  document.getElementById("city").value = "Chennai"; // set a default city in input
+  getWeather();
+};
+
+
+
+  </script>
+  
+</body>
+</html>

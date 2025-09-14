@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome to Agro</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="../css/login.css">
+  </head>
+  <body>
+    
+    <div class="card">
+        <form id="login-form">
+          <h1>Login</h1>
+          <div class="box">
+
+              <input type="email" name="" id="" placeholder="Email" required>
+              <i class='bx bxs-user'></i>
+            </div>
+            <div class="box">
+              <input type="password" name="" id="" placeholder="Password" required>
+              <i class='bx bxs-lock-alt' ></i>
+          </div>
+
+          <div class="remember-forgot">
+            <label for="" style="color: white;"><input type="checkbox" name="" id=""><b>Remember me</b></label>
+             <a href="#">Forgot password?</a>  
+          </div>
+          <button type="submit" class="btn">Login</button>
+          
+
+          <div class="register-link">
+            <p>new user? <a href="#">Register</a></p>
+          </div>
+      </form>
+    </div>
+    <video autoplay muted loop playsinline id="bg-video">
+        <source src="../assets/bg.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <script>
+        document.getElementById("login-form").addEventListener("submit", function(e) {
+          e.preventDefault(); // prevent actual form submission
+          window.location.href = "dashboard.html"; // redirect
+        });
+      </script>
+      
+  </body>
+</html>
